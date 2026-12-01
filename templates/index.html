@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khóa Học Ngắn Hạn Thực Chiến - Nâng Tầm Kỹ Năng Cốt Lõi Cho Sinh viên & Người Đi Làm</title>
+  <meta name="description"
+    content="Bộ 4 khóa học ngắn hạn thực chiến (Pivot Table, Power BI, Landing Page, Quản trị Dữ liệu). Thời lượng tinh gọn 2 buổi (4 tiết/buổi) - Học xong áp dụng làm được việc ngay!">
+
+  <!-- Google Fonts: Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <script>
+    // Kiểm tra và áp dụng dark mode ngay lập tức để tránh chớp màn hình
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    // Kiểm tra và áp dụng màu chủ đạo (brand theme) ngay lập tức
+    const savedBrandTheme = localStorage.getItem('brand-theme') || 'blue';
+    document.documentElement.setAttribute('data-theme', savedBrandTheme);
+  </script>
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: 'var(--brand-50, #eef5fc)',
+              100: 'var(--brand-100, #d8e8f8)',
+              200: 'var(--brand-200, #b5d3f2)',
+              300: 'var(--brand-300, #82b4ea)',
+              400: 'var(--brand-400, #3a7fd5)',
+              500: 'var(--brand-500, #165cb8)',
+              600: 'var(--brand-600, #013d88)',
+              700: 'var(--brand-700, #013372)',
+              800: 'var(--brand-800, #01295c)',
+              900: 'var(--brand-900, #011f46)',
+              950: 'var(--brand-950, #001129)',
+              DEFAULT: 'var(--brand-600, #013d88)',
+            },
+            accent: {
+              50: 'var(--accent-50, #fdfaf2)',
+              100: 'var(--accent-100, #faf2dd)',
+              200: 'var(--accent-200, #f4e3b6)',
+              300: 'var(--accent-300, #ecd188)',
+              400: 'var(--accent-400, #e6be57)',
+              500: 'var(--accent-500, #e0b341)',
+              600: 'var(--accent-600, #c5952c)',
+              700: 'var(--accent-700, #9e7323)',
+              800: 'var(--accent-800, #7f5a22)',
+              900: 'var(--accent-900, #684a20)',
+              DEFAULT: 'var(--accent-500, #e0b341)',
+            },
+            maroon: {
+              50: '#fdf2f4',
+              100: '#fbe6ea',
+              200: '#f7cfd8',
+              300: '#f0aab9',
+              400: '#e47891',
+              500: '#ba2956',
+              600: '#8d1d41', // EXACT ASU MAROON #8d1d41
+              700: '#761635',
+              800: '#63142e',
+              900: '#531429',
+              950: '#310614',
+              DEFAULT: '#8d1d41',
+            }
+          },
+          animation: {
+            'pulse-subtle': 'pulseSubtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float-slow': 'floatSlow 4s ease-in-out infinite',
+            'float-reverse': 'floatReverse 4.5s ease-in-out infinite',
+            'shimmer': 'shimmer 2.5s infinite linear',
+            'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseSubtle: {
+              '0%, 100%': {transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(224, 179, 65, 0.6)'},
+              '50%': {transform: 'scale(1.03)', boxShadow: '0 0 0 16px rgba(224, 179, 65, 0)'},
+            },
+            floatSlow: {
+              '0%, 100%': {transform: 'translateY(0px)'},
+              '50%': {transform: 'translateY(-10px)'},
+            },
+            floatReverse: {
+              '0%, 100%': {transform: 'translateY(0px)'},
+              '50%': {transform: 'translateY(8px)'},
+            },
+            shimmer: {
+              '0%': {backgroundPosition: '-200% 0'},
+              '100%': {backgroundPosition: '200% 0'},
+            },
+            glowPulse: {
+              '0%, 100%': {opacity: '0.4'},
+              '50%': {opacity: '0.9'},
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Gradient animated border & CTA shine effect */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: rotate(30deg);
+      animation: shineLoop 3.2s infinite;
+    }
+
+    @keyframes shineLoop {
+      0% {
+        left: -60%;
+      }
+
+      30%,
+      100% {
+        left: 140%;
+      }
+    }
+
+    .badge-gradient {
+      background: linear-gradient(135deg, rgba(1, 61, 136, 0.08) 0%, rgba(224, 179, 65, 0.15) 100%);
+    }
+
+    /* ================= DYNAMIC BRAND COLOR THEMES ================= */
+    /* 1. Theme Blue (#013d88) - Default LHU Royal Blue */
+    :root, [data-theme="blue"] {
+      --brand-50: #eef5fc;
+      --brand-100: #d8e8f8;
+      --brand-200: #b5d3f2;
+      --brand-300: #82b4ea;
+      --brand-400: #3a7fd5;
+      --brand-500: #165cb8;
+      --brand-600: #013d88;
+      --brand-700: #013372;
+      --brand-800: #01295c;
+      --brand-900: #011f46;
+      --brand-950: #001129;
+
+      --accent-50: #fdfaf2;
+      --accent-100: #faf2dd;
+      --accent-200: #f4e3b6;
+      --accent-300: #ecd188;
+      --accent-400: #e6be57;
+      --accent-500: #e0b341;
+      --accent-600: #c5952c;
+      --accent-700: #9e7323;
+      --accent-800: #7f5a22;
+      --accent-900: #684a20;
+    }
+
+    /* 2. Theme Gold (#e0b341) - Dominant LHU Gold, Blue as secondary */
+    [data-theme="gold"] {
+      --brand-50: #fdfbf5;
+      --brand-100: #fbf5e2;
+      --brand-200: #f5e8be;
+      --brand-300: #edd590;
+      --brand-400: #e4bf5a;
+      --brand-500: #e0b341;
+      --brand-600: #c99829;
+      --brand-700: #a4761b;
+      --brand-800: #845d19;
+      --brand-900: #5c4114;
+      --brand-950: #382709;
+
+      --accent-50: #eef5fc;
+      --accent-100: #d8e8f8;
+      --accent-200: #b5d3f2;
+      --accent-300: #82b4ea;
+      --accent-400: #3a7fd5;
+      --accent-500: #013d88;
+      --accent-600: #013372;
+      --accent-700: #01295c;
+      --accent-800: #011f46;
+      --accent-900: #001129;
+    }
+
+    /* 3. Theme Maroon (#8d1d41) - Dominant ASU Crimson Maroon, Gold as secondary */
+    [data-theme="maroon"] {
+      --brand-50: #fdf2f4;
+      --brand-100: #fbe6ea;
+      --brand-200: #f7cfd8;
+      --brand-300: #f0aab9;
+      --brand-400: #e47891;
+      --brand-500: #ba2956;
+      --brand-600: #8d1d41;
+      --brand-700: #761635;
+      --brand-800: #63142e;
+      --brand-900: #531429;
+      --brand-950: #310614;
+
+      --accent-50: #fdfaf2;
+      --accent-100: #faf2dd;
+      --accent-200: #f4e3b6;
+      --accent-300: #ecd188;
+      --accent-400: #e6be57;
+      --accent-500: #e0b341;
+      --accent-600: #c5952c;
+      --accent-700: #9e7323;
+      --accent-800: #7f5a22;
+      --accent-900: #684a20;
+    }
+
+    /* 4. Theme White (#ffffff) - Clean Minimalist Slate, Blue & Gold as secondary */
+    [data-theme="white"] {
+      --brand-50: #f8fafc;
+      --brand-100: #f1f5f9;
+      --brand-200: #e2e8f0;
+      --brand-300: #cbd5e1;
+      --brand-400: #94a3b8;
+      --brand-500: #64748b;
+      --brand-600: #1e293b;
+      --brand-700: #0f172a;
+      --brand-800: #020617;
+      --brand-900: #000000;
+      --brand-950: #000000;
+
+      --accent-50: #eef5fc;
+      --accent-100: #d8e8f8;
+      --accent-200: #b5d3f2;
+      --accent-300: #82b4ea;
+      --accent-400: #3a7fd5;
+      --accent-500: #013d88;
+      --accent-600: #e0b341;
+      --accent-700: #c5952c;
+      --accent-800: #011f46;
+      --accent-900: #001129;
+    }
+  </style>
+</head>
+
+<body
+  class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+
+  <!-- ================= TOP NOTIFICATION BAR ================= -->
+  <aside
+    class="bg-gradient-to-r from-brand-950 via-brand-900 to-indigo-950 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium shadow-inner border-b border-brand-800/50">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
+      <span
+        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-accent-500 text-slate-950 shadow-sm animate-pulse">
+        <i class="fa-solid fa-bolt mr-1"></i> GIẢM 40% HÔM NAY
+      </span>
+      <span>Đợt khai giảng khóa mới &bull; Số lượng ưu đãi có hạn chỉ còn <strong class="text-accent-400 font-bold">8
+          suất cuối cùng</strong>!</span>
+      <a href="#dang-ky"
+        class="underline hover:text-accent-300 font-bold transition ml-1 inline-flex items-center gap-1">
+        Giữ chỗ ngay <i class="fa-solid fa-arrow-right text-[10px]"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header
+    class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 shadow-sm transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+
+      <!-- INSTITUTIONAL BRAND RECOGNITION BLOCK (MATCHING USER'S IMAGE - RESPONSIVE MOBILE FIRST) -->
+      <a href="#"
+        class="inline-flex items-center gap-1.5 sm:gap-2.5 p-1 sm:p-1.5 pr-2 sm:pr-3 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs hover:border-brand-400 transition-all flex-shrink min-w-0 max-w-full sm:max-w-none group">
+        <!-- Official Logo Container -->
+        <div
+          class="bg-white p-1 rounded-lg sm:rounded-xl shadow-xs border border-slate-100 flex-shrink-0 flex items-center">
+          <img src="/LHU_ASU_VI_Small_Ngang.png" alt="LHU ASU Logo"
+            class="h-6 sm:h-7 md:h-8 lg:h-8 xl:h-9 w-auto object-contain max-w-[95px] sm:max-w-[125px] md:max-w-[145px] xl:max-w-[165px] group-hover:opacity-95 transition">
+        </div>
+
+        <!-- Brand Text & Affiliation Details -->
+        <div class="text-left border-l border-slate-200 dark:border-slate-800 pl-2 sm:pl-3 min-w-0 flex flex-col justify-center">
+          <!-- Dòng 1: Trường Đại Học Lạc Hồng + Powered by ASU -->
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-nowrap">
+            <span class="text-[10.5px] sm:text-xs xl:text-sm font-black text-brand-700 dark:text-brand-300 uppercase tracking-tight leading-tight whitespace-nowrap">
+              Trường Đại Học Lạc Hồng
+            </span>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[7.5px] sm:text-[9px] xl:text-[10px] font-black uppercase tracking-wider bg-maroon-600 text-white shadow-xs flex-shrink-0 whitespace-nowrap">
+              <i class="fa-solid fa-flag-usa text-[6.5px] sm:text-[8px]"></i> POWERED BY ASU
+            </span>
+          </div>
+
+          <!-- Dòng 2: Khoa Công Nghệ Thông Tin (Chữ xanh #013d88, Nền vàng #e0b341 LHU) -->
+          <div class="mt-0.5 sm:mt-1 flex items-center gap-1.5 flex-nowrap">
+            <span class="inline-flex items-center px-2 py-0.5 rounded bg-accent-500 dark:bg-accent-500 text-brand-900 dark:text-brand-950 font-black text-[9.5px] sm:text-[11px] tracking-tight uppercase shadow-xs whitespace-nowrap">
+              Khoa Công Nghệ Thông Tin
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Menu Links (Single-Line, Balanced & Clean) -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2.5 2xl:gap-4 font-semibold text-slate-700 dark:text-slate-200 text-xs xl:text-sm whitespace-nowrap flex-shrink-0">
+        <a href="#khoa-hoc" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">4 Khóa Học</a>
+        <a href="#social-proof" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Kết Quả Học Viên</a>
+        <a href="#bang-gia" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Bảng Giá Ưu Đãi</a>
+        <a href="#cam-ket" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Cam Kết Vàng</a>
+      </nav>
+
+      <!-- Header Actions: Color Palette Selector + Dark/Light Mode Toggle + CTA (Ẩn trên Mobile để không đè Logo & Tên trường) -->
+      <div class="hidden sm:flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <!-- Color Palette Dropdown Button -->
+        <div class="relative" id="colorPaletteDropdownContainer">
+          <button 
+            id="colorPaletteBtn" 
+            type="button" 
+            onclick="toggleColorPaletteDropdown()" 
+            title="Đổi màu chủ đạo (#013d88, #e0b341, #8d1d41, #ffffff)" 
+            aria-label="Đổi màu chủ đạo trang web"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs sm:text-sm transition shadow-sm active:scale-95 relative group"
+          >
+            <i class="fa-solid fa-palette text-xs sm:text-sm group-hover:rotate-12 transition-transform"></i>
+            <span id="activeColorDotNav" class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-900 shadow-xs" style="background-color: #013d88;"></span>
+          </button>
+
+          <!-- Color Swatches Dropdown Menu -->
+          <div 
+            id="colorPaletteMenu" 
+            class="hidden absolute right-0 mt-2 w-48 sm:w-52 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-2.5 z-50 transition-all duration-200"
+          >
+            <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 px-2 py-1 mb-1">
+              Chọn Màu Chủ Đạo:
+            </div>
+            <div class="space-y-1">
+              <!-- Swatch 1: Blue (#013d88) -->
+              <button 
+                type="button" 
+                onclick="applyBrandTheme('blue')"
+                class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition text-left group"
+              >
+                <span class="w-4 h-4 rounded-full shadow-xs border border-white flex-shrink-0" style="background-color: #013d88;"></span>
+                <span class="flex-1 truncate">Xanh LHU (#013d88)</span>
+                <i id="check-blue" class="fa-solid fa-check text-[10px] text-brand-600"></i>
+              </button>
+
+              <!-- Swatch 2: Gold (#e0b341) -->
+              <button 
+                type="button" 
+                onclick="applyBrandTheme('gold')"
+                class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition text-left group"
+              >
+                <span class="w-4 h-4 rounded-full shadow-xs border border-white flex-shrink-0" style="background-color: #e0b341;"></span>
+                <span class="flex-1 truncate">Vàng LHU (#e0b341)</span>
+                <i id="check-gold" class="fa-solid fa-check text-[10px] text-accent-500 hidden"></i>
+              </button>
+
+              <!-- Swatch 3: Maroon (#8d1d41) -->
+              <button 
+                type="button" 
+                onclick="applyBrandTheme('maroon')"
+                class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition text-left group"
+              >
+                <span class="w-4 h-4 rounded-full shadow-xs border border-white flex-shrink-0" style="background-color: #8d1d41;"></span>
+                <span class="flex-1 truncate">Đỏ ASU (#8d1d41)</span>
+                <i id="check-maroon" class="fa-solid fa-check text-[10px] text-maroon-600 hidden"></i>
+              </button>
+
+              <!-- Swatch 4: White (#ffffff) -->
+              <button 
+                type="button" 
+                onclick="applyBrandTheme('white')"
+                class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 transition text-left group"
+              >
+                <span class="w-4 h-4 rounded-full shadow-xs border border-slate-300 dark:border-slate-600 flex-shrink-0" style="background-color: #ffffff;"></span>
+                <span class="flex-1 truncate">Trắng (#ffffff)</span>
+                <i id="check-white" class="fa-solid fa-check text-[10px] text-slate-700 dark:text-slate-200 hidden"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối"
+          aria-label="Chuyển chế độ Sáng / Tối"
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs sm:text-sm transition shadow-sm active:scale-95">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- High-Conversion Quick Register CTA Button -->
+        <a href="#dang-ky"
+          class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-black text-white bg-brand-600 hover:bg-brand-700 shadow-sm hover:shadow transition transform active:scale-95 whitespace-nowrap">
+          <i class="fa-solid fa-bolt mr-1.5 text-accent-400"></i>
+          <span class="sm:hidden">Đăng Ký</span>
+          <span class="hidden sm:inline">Nhận Ưu Đãi</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Sticky Registration Bar (Chỉ hiển thị trên Mobile - Ngay dưới Header Brand) -->
+    <div
+      class="block sm:hidden border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 py-2 shadow-xs transition-colors duration-200">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span
+            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 whitespace-nowrap">
+            <i class="fa-solid fa-fire mr-1 text-rose-600 animate-pulse"></i> GIẢM 40%
+          </span>
+          <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">
+            Còn 8 suất ưu đãi
+          </span>
+        </div>
+        <a href="#dang-ky"
+          class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-black text-white bg-gradient-to-r from-brand-600 to-accent-600 hover:from-brand-700 hover:to-accent-700 shadow-sm active:scale-95 transition flex-shrink-0 whitespace-nowrap">
+          <i class="fa-solid fa-bolt text-accent-300"></i>
+          <span>Đăng Ký Ngay</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+<!--@@MAIN@@-->
+  </main>
+
+  <!-- Các khối nội dung cố định, được ghép vào <main> theo thứ tự cài đặt trong trang admin -->
+<!--@@BEGIN:pricing@@-->
+    <!-- ================= SECTION 4: OFFER & PRICE ================= -->
+    <section id="bang-gia"
+      class="py-20 bg-gradient-to-b from-white via-slate-50 to-brand-50/40 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 relative transition-colors duration-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- FOMO Countdown Box -->
+        <div
+          class="max-w-3xl mx-auto bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl text-center border border-slate-800 mb-16 relative overflow-hidden">
+          <div class="absolute -top-10 -left-10 w-40 h-40 bg-accent-500/20 rounded-full blur-2xl"></div>
+
+          <div class="relative z-10">
+            <span
+              class="inline-block px-3 py-1 bg-accent-500 text-slate-950 font-black text-xs rounded-full uppercase tracking-wider mb-2 shadow-sm animate-bounce">
+              Ưu Đãi Có Thời Hạn
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-white">
+              CƠ HỘI NHẬN HỌC BỔNG TRỢ GIÁ LÊN ĐẾN 58%
+            </h3>
+            <p class="text-slate-300 text-sm mt-1">
+              Giá ưu đãi Combo áp dụng cho học viên đăng ký trước khi đồng hồ đếm ngược kết thúc:
+            </p>
+
+            <!-- Countdown Timer Display -->
+            <div class="flex items-center justify-center gap-3 sm:gap-6 mt-6">
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-4 min-w-[70px] sm:min-w-[85px]">
+                <span id="hours" class="block text-2xl sm:text-4xl font-black text-accent-400">06</span>
+                <span class="block text-[10px] sm:text-xs text-slate-400 uppercase font-bold mt-1">Giờ</span>
+              </div>
+              <span class="text-2xl font-bold text-slate-500">:</span>
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-4 min-w-[70px] sm:min-w-[85px]">
+                <span id="minutes" class="block text-2xl sm:text-4xl font-black text-accent-400">30</span>
+                <span class="block text-[10px] sm:text-xs text-slate-400 uppercase font-bold mt-1">Phút</span>
+              </div>
+              <span class="text-2xl font-bold text-slate-500">:</span>
+              <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3 sm:p-4 min-w-[70px] sm:min-w-[85px]">
+                <span id="seconds" class="block text-2xl sm:text-4xl font-black text-accent-400">15</span>
+                <span class="block text-[10px] sm:text-xs text-slate-400 uppercase font-bold mt-1">Giây</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+<!--@@PRICING_CARDS@@-->
+
+        <!-- Free Bonuses Box -->
+        <div
+          class="mt-14 max-w-5xl mx-auto bg-amber-50/80 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-2xl p-6 sm:p-8">
+          <div class="text-center sm:text-left flex flex-col sm:flex-row items-center gap-4 mb-6">
+            <div
+              class="w-12 h-12 rounded-xl bg-accent-500 text-white flex items-center justify-center text-2xl flex-shrink-0 shadow-md">
+              <i class="fa-solid fa-gift"></i>
+            </div>
+            <div>
+              <h4 class="text-xl font-black text-slate-900 dark:text-white">Quà Tặng Đặc Quyền Khi Đăng Ký Hôm Nay</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Trị giá hơn 2.000.000 VNĐ - Tải về dùng
+                ngay trọn đời cho công việc:</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-amber-100 dark:border-slate-800 flex items-start gap-3 shadow-sm hover:shadow-md transition">
+              <i class="fa-solid fa-folder-open text-brand-600 dark:text-brand-400 text-lg mt-0.5"></i>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900 dark:text-white">Bộ Template Power BI</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">15+ mẫu Dashboard chuẩn tài chính, bán hàng
+                  và nhân sự.</p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-amber-100 dark:border-slate-800 flex items-start gap-3 shadow-sm hover:shadow-md transition">
+              <i class="fa-solid fa-laptop-code text-purple-600 dark:text-purple-400 text-lg mt-0.5"></i>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900 dark:text-white">Landing Page CRO</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Bộ source-code &amp; block dựng trang đã test
+                  chuyển đổi cao.</p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-amber-100 dark:border-slate-800 flex items-start gap-3 shadow-sm hover:shadow-md transition">
+              <i class="fa-solid fa-book text-emerald-600 dark:text-emerald-400 text-lg mt-0.5"></i>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900 dark:text-white">Ebook Quản Trị Data</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cẩm nang tiêu chuẩn SOP phân luồng dữ liệu
+                  cho SME.</p>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-purple-200 dark:border-purple-800/60 flex items-start gap-3 shadow-sm hover:shadow-md transition relative overflow-hidden">
+              <div class="absolute -right-6 -top-6 w-12 h-12 bg-purple-500/10 rounded-full blur-xs"></div>
+              <i class="fa-solid fa-wand-magic-sparkles text-purple-600 dark:text-purple-400 text-lg mt-0.5"></i>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1">
+                  100+ Prompt AI <span
+                    class="text-[9px] px-1.5 py-0.2 bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300 font-extrabold rounded">HOT</span>
+                </h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kho câu lệnh Copilot &amp; ChatGPT xử lý số
+                  liệu &amp; báo cáo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registration Form Box -->
+        <div id="dang-ky"
+          class="mt-16 max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
+          <div class="text-center mb-8">
+            <span
+              class="text-brand-600 dark:text-brand-400 font-black text-xs uppercase tracking-wider bg-blue-50 dark:bg-brand-950/60 px-3 py-1 rounded-full border border-transparent dark:border-brand-800/40">
+              Form Giữ Chỗ Trực Tuyến
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2">
+              ĐIỀN THÔNG TIN ĐĂNG KÝ HỌC
+            </h3>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+              Chuyên viên tư vấn sẽ liên hệ lại xác nhận và gửi lịch khai giảng trong 15 phút.
+            </p>
+          </div>
+
+          <form id="courseRegisterForm" class="space-y-5 relative" onsubmit="handleFormSubmit(event)">
+            <!-- Honeypot chống spam: người thật không thấy ô này -->
+            <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <!-- Full Name -->
+            <div>
+              <label for="fullname"
+                class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Họ và Tên Học Viên <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-regular fa-user"></i>
+                </div>
+                <input type="text" id="fullname" name="fullname" required placeholder="Ví dụ: Nguyễn Văn An"
+                  class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-base sm:text-sm transition outline-none">
+              </div>
+            </div>
+
+            <!-- Phone & Email Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="phone"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Số Điện Thoại (Zalo) <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <input type="tel" id="phone" name="phone" required placeholder="0912 345 678"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-base sm:text-sm transition outline-none">
+                </div>
+              </div>
+
+              <div>
+                <label for="email"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                  Email Nhận Tài Liệu <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <i class="fa-regular fa-envelope"></i>
+                  </div>
+                  <input type="email" id="email" name="email" required placeholder="nguyenvanan@gmail.com"
+                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-base sm:text-sm transition outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Course Selection -->
+            <div>
+              <label for="course_select"
+                class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+                Khóa Học Bạn Lựa Chọn <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <select id="course_select" name="course_select" required
+                  class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-600 focus:border-brand-600 text-base sm:text-sm transition outline-none">
+<!--@@COURSE_OPTIONS@@-->
+                </select>
+              </div>
+            </div>
+
+            <!-- Learning Format (Radio) -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                Hình Thức Học Mong Muốn <span class="text-red-500">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label
+                  class="flex items-center gap-3 p-3.5 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                  <input type="radio" name="learning_mode" value="online" checked
+                    class="text-brand-600 focus:ring-brand-500">
+                  <div>
+                    <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">Online Tương Tác Qua
+                      Zoom</span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400">Có video record xem lại trọn
+                      đời</span>
+                  </div>
+                </label>
+
+                <label
+                  class="flex items-center gap-3 p-3.5 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition">
+                  <input type="radio" name="learning_mode" value="offline" class="text-brand-600 focus:ring-brand-500">
+                  <div>
+                    <span class="block text-sm font-bold text-slate-800 dark:text-slate-200">Offline Tại Phòng
+                      Lab</span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400">Trường Đại học Lạc Hồng - Đồng Nai</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+              class="btn-shine w-full mt-4 py-4 px-6 rounded-xl font-black text-white bg-accent-500 hover:bg-accent-600 shadow-xl shadow-amber-500/30 transition duration-200 flex items-center justify-center gap-2 text-base sm:text-lg animate-pulse-subtle">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>HOÀN TẤT ĐĂNG KÝ - GIỮ SUẤT ƯU ĐÃI</span>
+            </button>
+
+            <!-- Error notification box -->
+            <div id="formErrorMessage" role="alert"
+              class="hidden p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm font-semibold"></div>
+
+            <!-- Success notification box -->
+            <div id="formSuccessMessage"
+              class="hidden mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-center text-sm font-bold">
+              <i class="fa-solid fa-circle-check text-emerald-600 text-lg mr-1"></i>
+              Cảm ơn bạn! Đăng ký thành công. Đội ngũ đào tạo sẽ liên hệ với bạn trong ít phút.
+            </div>
+
+            <p class="text-[11px] text-center text-slate-400 dark:text-slate-500 mt-2">
+              Cam kết bảo mật 100% thông tin cá nhân theo chính sách đào tạo. Không spam tin nhắn.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </section>
+<!--@@END:pricing@@-->
+
+
+  <!-- ================= MAIN FOOTER ================= -->
+  <footer class="bg-slate-950 text-slate-400 text-sm pt-14 pb-8 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 pb-12 border-b border-slate-800/60">
+
+        <!-- Col 1: Center Info (LHU + Commitments) -->
+        <div class="space-y-4 lg:col-span-4">
+          <div class="flex items-center gap-3">
+            <div class="bg-white/95 px-3 py-1.5 rounded-xl shadow-sm inline-block">
+              <img src="/LHU_ASU_VI_Small_Ngang.png" alt="LHU ASU Logo" class="h-9 w-auto object-contain max-w-[200px]">
+            </div>
+          </div>
+          <div class="text-xs text-slate-300 leading-relaxed space-y-1.5">
+            <strong class="text-white block font-bold whitespace-nowrap overflow-hidden text-ellipsis">
+              Trường Đại học Lạc Hồng - Khoa Công nghệ thông tin
+            </strong>
+            <span class="inline-block text-[11px] font-extrabold text-accent-400 uppercase tracking-wider whitespace-nowrap">
+              <i class="fa-solid fa-flag-usa mr-1"></i> Powered by Arizona State University (ASU)
+            </span>
+            <p class="whitespace-nowrap overflow-hidden text-ellipsis text-emerald-400 font-medium">
+              <i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Cam kết 100% thực hành trên dữ liệu &amp; Case Study thực tế.
+            </p>
+            <p class="whitespace-nowrap overflow-hidden text-ellipsis text-slate-300">
+              <i class="fa-solid fa-award text-accent-400 mr-1.5"></i> Cấp chứng nhận định danh chuẩn hóa từ Khoa CNTT - LHU &amp; ASU.
+            </p>
+            <p class="whitespace-nowrap overflow-hidden text-ellipsis text-slate-300">
+              <i class="fa-solid fa-shield-halved text-cyan-400 mr-1.5"></i> Hoàn 100% học phí nếu buổi đầu không đúng kỳ vọng &bull; Học lại miễn phí.
+            </p>
+          </div>
+          <!--@@SOCIAL_LINKS@@-->
+        </div>
+
+        <!-- Col 2: Course List (Guaranteed 1 single line per course) -->
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4 whitespace-nowrap">4 Khóa Học Cốt Lõi</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#khoa-hoc" class="hover:text-brand-400 transition whitespace-nowrap inline-block">&bull; Phân tích số liệu với Pivot Table</a></li>
+            <li><a href="#khoa-hoc" class="hover:text-brand-400 transition whitespace-nowrap inline-block">&bull; Trực quan hóa dữ liệu với Power BI</a></li>
+            <li><a href="#khoa-hoc" class="hover:text-brand-400 transition whitespace-nowrap inline-block">&bull; Thiết kế Landing Page chuyển đổi cao</a></li>
+            <li><a href="#khoa-hoc" class="hover:text-brand-400 transition whitespace-nowrap inline-block">&bull; Tổ chức &amp; Quản trị dữ liệu doanh nghiệp</a></li>
+            <li><a href="#bang-gia" class="hover:text-accent-400 font-bold transition whitespace-nowrap inline-block">&bull; Combo 4 Khóa Học (Tiết kiệm 58%)</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Contact & Support -->
+        <div class="lg:col-span-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Thông Tin Liên Hệ</h4>
+          <!--@@CONTACT_LIST@@-->
+        </div>
+
+        <!-- Col 4: Policy & Safety -->
+        <div class="lg:col-span-2">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Chính Sách &amp; Pháp Lý</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#" class="hover:text-slate-300 transition">Điều khoản sử dụng dịch vụ</a></li>
+            <li><a href="#" class="hover:text-slate-300 transition">Chính sách bảo mật thông tin</a></li>
+            <li><a href="#" class="hover:text-slate-300 transition">Quy chế hoàn tiền &amp; học bù</a></li>
+            <li><a href="#" class="hover:text-slate-300 transition">Đăng ký đào tạo In-house cho DN</a></li>
+          </ul>
+          <div class="mt-4 pt-3 border-t border-slate-800">
+            <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
+              <i class="fa-solid fa-shield-check"></i> Trường Đại học Lạc Hồng <br>
+              Khoa Công nghệ thông tin
+              <br>
+              - Đạt chuẩn QUỐC TẾ
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <p>&copy; 2026 Trường Đại học Lạc Hồng - Khoa Công nghệ Thông tin. Bản quyền thuộc về LHU.</p>
+        <p class="flex items-center gap-4">
+          <span>Cam kết bảo mật dữ liệu SSL 256-bit</span>
+          <span>&bull;</span>
+          <!--@@COPYRIGHT_WEBSITE@@-->
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= RECENT REGISTRATION SOCIAL PROOF TOAST (ABOVE HOTLINE) ================= -->
+  <aside 
+    id="registrationToast" 
+    class="fixed bottom-[74px] left-4 sm:bottom-[92px] sm:left-6 z-40 max-w-[310px] sm:max-w-[340px] transform translate-y-6 opacity-0 pointer-events-none transition-all duration-500 ease-out"
+    aria-live="polite"
+  >
+    <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-2.5 sm:p-3 shadow-2xl shadow-slate-900/10 dark:shadow-black/50 flex items-start gap-2.5 relative overflow-hidden group">
+      <!-- Decorative Accent Bar on Left -->
+      <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-600 via-accent-500 to-emerald-500"></div>
+
+      <!-- Avatar with Live Indicator -->
+      <div class="relative flex-shrink-0 ml-1 mt-0.5">
+        <div id="toastAvatar" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center font-black text-xs sm:text-sm shadow-sm">
+          <span id="toastInitials">TT</span>
+        </div>
+        <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
+      </div>
+
+      <!-- Content -->
+      <div class="flex-1 min-w-0 pr-4">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="toastUser" class="text-xs font-black text-slate-900 dark:text-white truncate">Nguyễn Thanh T***</span>
+          <span class="inline-flex items-center gap-1 text-[8.5px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.2 rounded whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Vừa xong
+          </span>
+        </div>
+        <p id="toastRole" class="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+          Kế toán Tổng hợp &bull; Đồng Nai
+        </p>
+        <p id="toastCourse" class="text-[11px] font-bold text-brand-600 dark:text-accent-400 mt-0.5 truncate">
+          Đã đăng ký Combo Trọn Bộ 4 Khóa Học
+        </p>
+        <div class="flex items-center gap-1.5 mt-0.5 text-[9.5px] text-slate-400 dark:text-slate-500">
+          <span class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <i class="fa-solid fa-circle-check text-[9px]"></i> Đã giữ chỗ thành công
+          </span>
+          <span>&bull;</span>
+          <span id="toastTime">2 phút trước</span>
+        </div>
+      </div>
+
+      <!-- Close Button -->
+      <button 
+        type="button" 
+        onclick="dismissRegistrationToast()" 
+        title="Đóng thông báo" 
+        aria-label="Đóng thông báo"
+        class="absolute top-2 right-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 text-xs transition"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= FLOATING BOTTOM-LEFT HOTLINE BUBBLE ================= -->
+  <aside id="hotlineAside" class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2.5">
+    <!-- Circular Phone Icon Bubble (Default view) -->
+    <button 
+      id="hotlineBubbleBtn" 
+      type="button" 
+      onclick="toggleHotlineBubble()" 
+      aria-label="Hotline tư vấn tuyển sinh" 
+      title="Bấm để hiện số Hotline tư vấn"
+      class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-brand-900 via-brand-700 to-accent-500 text-white shadow-2xl shadow-brand-900/40 border-2 border-white dark:border-slate-800 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 flex-shrink-0 group z-10"
+    >
+      <span class="absolute inset-0 rounded-full bg-brand-500 opacity-60 animate-ping pointer-events-none"></span>
+      <i class="fa-solid fa-phone-volume text-lg sm:text-xl relative z-10 animate-bounce group-hover:rotate-12 transition-transform"></i>
+    </button>
+
+    <!-- Slide-out Hotline Details Box (Hidden by default, reveals on click) -->
+    <div 
+      id="hotlineFlyout" 
+      class="hidden items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-2.5 sm:p-3 transition-all duration-300"
+    >
+      <div class="text-left leading-tight pl-1">
+        <span class="block text-[9px] uppercase font-black tracking-wider text-slate-400 dark:text-slate-400">@@C:hotline_label@@</span>
+        <a href="tel:@@C:hotline_tel@@" class="block text-sm sm:text-base font-black font-mono tracking-wide text-brand-700 hover:text-brand-900 dark:text-accent-400 hover:underline whitespace-nowrap">
+          @@C:hotline_phone@@
+        </a>
+      </div>
+      <a 
+        href="tel:@@C:hotline_tel@@" 
+        class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-xs transition shadow-sm active:scale-90 flex-shrink-0"
+        title="Bấm để gọi ngay"
+      >
+        <i class="fa-solid fa-phone"></i>
+      </a>
+      <button 
+        type="button" 
+        onclick="toggleHotlineBubble()" 
+        class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 text-xs" 
+        title="Đóng"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= FLOATING BOTTOM-RIGHT ACTION CONTROLS ================= -->
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2.5">
+    <!-- Floating Color Palette Switcher -->
+    <div class="relative" id="floatingColorContainer">
+      <button 
+        id="floatingPaletteBtn" 
+        onclick="toggleFloatingPalette()" 
+        type="button"
+        aria-label="Chọn màu chủ đạo" 
+        title="Đổi màu chủ đạo trang web (#013d88, #e0b341, #8d1d41, #ffffff)"
+        class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-xl hover:shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center group relative"
+      >
+        <i class="fa-solid fa-palette text-base sm:text-lg group-hover:rotate-12 transition-transform"></i>
+        <span id="activeColorDotFloat" class="absolute top-1 right-1 w-3 h-3 rounded-full ring-2 ring-white dark:ring-slate-800 shadow-xs" style="background-color: #013d88;"></span>
+      </button>
+
+      <!-- Quick 4-dot popover -->
+      <div 
+        id="floatingPaletteMenu" 
+        class="hidden absolute right-0 bottom-14 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl p-2 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col gap-2 z-50"
+      >
+        <button type="button" onclick="applyBrandTheme('blue')" title="Chủ đạo Xanh LHU (#013d88)" class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-800 shadow-md hover:scale-110 transition active:scale-90 flex items-center justify-center text-white text-[10px]" style="background-color: #013d88;">
+          <i id="float-check-blue" class="fa-solid fa-check"></i>
+        </button>
+        <button type="button" onclick="applyBrandTheme('gold')" title="Chủ đạo Vàng LHU (#e0b341)" class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-800 shadow-md hover:scale-110 transition active:scale-90 flex items-center justify-center text-slate-950 text-[10px]" style="background-color: #e0b341;">
+          <i id="float-check-gold" class="fa-solid fa-check hidden"></i>
+        </button>
+        <button type="button" onclick="applyBrandTheme('maroon')" title="Chủ đạo Đỏ ASU (#8d1d41)" class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-800 shadow-md hover:scale-110 transition active:scale-90 flex items-center justify-center text-white text-[10px]" style="background-color: #8d1d41;">
+          <i id="float-check-maroon" class="fa-solid fa-check hidden"></i>
+        </button>
+        <button type="button" onclick="applyBrandTheme('white')" title="Chủ đạo Trắng Minimalist (#ffffff)" class="w-8 h-8 rounded-full border-2 border-slate-300 dark:border-slate-600 shadow-md hover:scale-110 transition active:scale-90 flex items-center justify-center text-slate-800 text-[10px]" style="background-color: #ffffff;">
+          <i id="float-check-white" class="fa-solid fa-check hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Dark/Light Mode Switcher -->
+    <button id="floatingThemeToggle" onclick="toggleTheme()" type="button"
+      aria-label="Chuyển chế độ Giao diện Sáng / Tối" title="Chuyển chế độ Giao diện Sáng / Tối"
+      class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-amber-400 border border-slate-300 dark:border-slate-700 shadow-xl hover:shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center group">
+      <i id="floatingThemeIcon"
+        class="fa-solid fa-moon text-base sm:text-lg transition-transform group-hover:rotate-12"></i>
+    </button>
+  </div>
+
+  <!-- ================= VANILLA JAVASCRIPT ================= -->
+  <script>
+    // 0. Dark / Light Mode Switcher Logic
+    function updateThemeIcons(isDark) {
+      const headerIcon = document.getElementById('themeIcon');
+      const floatingIcon = document.getElementById('floatingThemeIcon');
+
+      if (isDark) {
+        if (headerIcon) {
+          headerIcon.classList.remove('fa-moon');
+          headerIcon.classList.add('fa-sun');
+        }
+        if (floatingIcon) {
+          floatingIcon.classList.remove('fa-moon');
+          floatingIcon.classList.add('fa-sun');
+        }
+      } else {
+        if (headerIcon) {
+          headerIcon.classList.remove('fa-sun');
+          headerIcon.classList.add('fa-moon');
+        }
+        if (floatingIcon) {
+          floatingIcon.classList.remove('fa-sun');
+          floatingIcon.classList.add('fa-moon');
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const htmlElem = document.documentElement;
+      const isCurrentlyDark = htmlElem.classList.contains('dark');
+
+      if (isCurrentlyDark) {
+        htmlElem.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        updateThemeIcons(false);
+      } else {
+        htmlElem.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        updateThemeIcons(true);
+      }
+    }
+
+    // Sync theme icon on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      updateThemeIcons(isDark);
+    });
+
+    // 1. FOMO Countdown Timer (06h : 30m : 15s)
+    let totalSeconds = 6 * 3600 + 30 * 60 + 15;
+
+    function updateCountdown() {
+      if (totalSeconds <= 0) {
+        totalSeconds = 6 * 3600 + 30 * 60 + 15;
+      }
+
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      const hrsElem = document.getElementById('hours');
+      const minsElem = document.getElementById('minutes');
+      const secsElem = document.getElementById('seconds');
+
+      if (hrsElem) hrsElem.innerText = String(hrs).padStart(2, '0');
+      if (minsElem) minsElem.innerText = String(mins).padStart(2, '0');
+      if (secsElem) secsElem.innerText = String(secs).padStart(2, '0');
+
+      totalSeconds--;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 2. Helper Select Course for Pricing Buttons
+    function selectCourse(type) {
+      const selectBox = document.getElementById('course_select');
+      if (!selectBox) return;
+
+      if (type === 'combo') {
+        selectBox.value = 'combo';
+      } else if (type === 'single') {
+        const firstSingle = Array.from(selectBox.options).find(o => !o.dataset.combo);
+        if (firstSingle) selectBox.value = firstSingle.value;
+      }
+    }
+
+    // =========================================================================
+    // CẤU HÌNH GỬI DỮ LIỆU ĐĂNG KÝ VỀ GOOGLE SHEETS
+    // =========================================================================
+    // Dán URL Web App từ Google Apps Script của bạn vào đây (Xem hướng dẫn tại file google-apps-script.js):
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwiFI6NAHpjp6NIB7HXQmXXLl_smhLmGt8Oq_LSintTJreOl2-twsYL65LBKYqi3UDF/exec';
+
+    // 3. Form Submission Handler: lưu vào CSDL (API /api/register) + đồng bộ Google Sheets
+    const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function clearFormErrors(form) {
+      form.querySelectorAll('[data-field-error]').forEach((el) => el.remove());
+      form.querySelectorAll('.field-invalid').forEach((el) => {
+        el.classList.remove('field-invalid', 'border-red-500', 'ring-2', 'ring-red-500/30');
+        el.removeAttribute('aria-invalid');
+      });
+      const box = document.getElementById('formErrorMessage');
+      if (box) { box.classList.add('hidden'); box.textContent = ''; }
+    }
+
+    function showFormErrors(form, errors, message) {
+      const map = { fullname: 'fullname', phone: 'phone', email: 'email', course_code: 'course_select' };
+      let first = null;
+      for (const key in (errors || {})) {
+        const input = document.getElementById(map[key] || '');
+        if (!input) continue;
+        input.classList.add('field-invalid', 'border-red-500', 'ring-2', 'ring-red-500/30');
+        input.setAttribute('aria-invalid', 'true');
+        const p = document.createElement('p');
+        p.dataset.fieldError = '1';
+        p.className = 'mt-1 text-xs font-semibold text-red-600 dark:text-red-400';
+        p.textContent = errors[key];
+        input.closest('.relative').after(p);
+        first = first || input;
+      }
+      if (first) { first.focus(); return; }
+      const box = document.getElementById('formErrorMessage');
+      if (box) {
+        box.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> ' + escHtml(message || 'Có lỗi xảy ra, vui lòng thử lại.');
+        box.classList.remove('hidden');
+      }
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      clearFormErrors(form);
+
+      const fullname = document.getElementById('fullname')?.value.trim() || '';
+      const phone = document.getElementById('phone')?.value.trim() || '';
+      const email = document.getElementById('email')?.value.trim() || '';
+      const courseSelect = document.getElementById('course_select');
+      const selectedOpt = courseSelect ? courseSelect.options[courseSelect.selectedIndex] : null;
+      const courseText = (selectedOpt ? selectedOpt.text : '').replace(/⭐/g, '').trim();
+      const modeRadio = form.querySelector('input[name="learning_mode"]:checked');
+      const learningMode = modeRadio ? modeRadio.value : 'online';
+      const learningModeText = learningMode === 'offline' ? 'Offline Tại Phòng Lab (ĐH Lạc Hồng)' : 'Online Tương Tác Qua Zoom';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> <span>ĐANG XỬ LÝ & LƯU THÔNG TIN...</span>';
+      }
+
+      // 1. Lưu vào cơ sở dữ liệu
+      let result;
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullname, phone, email,
+            course_code: courseSelect ? courseSelect.value : '',
+            learning_mode: learningMode,
+            website: form.querySelector('input[name="website"]')?.value || '',
+          }),
+        });
+        result = await res.json().catch(() => ({}));
+        if (!res.ok) throw Object.assign(new Error(result.error || 'Lỗi ' + res.status), { errors: result.errors });
+      } catch (err) {
+        showFormErrors(form, err.errors, err.message === 'Failed to fetch' ? 'Không kết nối được máy chủ, vui lòng kiểm tra mạng và thử lại.' : err.message);
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHtml; }
+        return;
+      }
+
+      const registrationData = {
+        reg_code: result.reg_code,
+        time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+        name: fullname,
+        phone: phone,
+        email: email,
+        course: courseText,
+        price: result.price_text || (selectedOpt && selectedOpt.dataset.price) || '',
+        learning_mode: learningModeText,
+        status: 'Mới đăng ký',
+        note: 'Chờ liên hệ xác nhận trong 15p'
+      };
+
+      // 2. Sao lưu LocalStorage
+      try {
+        const localBackups = JSON.parse(localStorage.getItem('lhu_course_registrations_backup') || '[]');
+        localBackups.push(registrationData);
+        localStorage.setItem('lhu_course_registrations_backup', JSON.stringify(localBackups));
+      } catch (storageErr) {
+        console.warn('LocalStorage backup error:', storageErr);
+      }
+
+      // 3. Đồng bộ Google Sheets + gửi email xác nhận (Apps Script). Bỏ qua nếu là đăng ký trùng.
+      if (!result.duplicate && GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes('PASTE_YOUR_')) {
+        try {
+          await fetch(GOOGLE_SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(registrationData).toString()
+          });
+        } catch (fetchErr) {
+          console.error('❌ Lỗi kết nối Google Sheets:', fetchErr);
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-check mr-2"></i> <span>ĐÃ ĐĂNG KÝ THÀNH CÔNG!</span>';
+        submitBtn.classList.remove('bg-accent-500', 'hover:bg-accent-600', 'animate-pulse-subtle');
+        submitBtn.classList.add('bg-emerald-600');
+      }
+
+      const successBox = document.getElementById('formSuccessMessage');
+      if (successBox) {
+        successBox.innerHTML = `
+          <div class="flex items-start gap-3 text-left">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl flex-shrink-0 mt-0.5">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-base font-black text-emerald-800 dark:text-emerald-300">ĐĂNG KÝ GIỮ CHỖ THÀNH CÔNG!</h4>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-1">
+                ${result.duplicate ? 'Bạn đã đăng ký khóa này cách đây ít phút, hệ thống giữ nguyên đăng ký cũ. ' : ''}Cảm ơn <strong>${escHtml(fullname)}</strong> (${escHtml(phone)})! Thông tin đăng ký <strong>${escHtml(courseText)}</strong> theo hình thức <strong>${escHtml(learningModeText)}</strong> đã được ghi nhận vào hệ thống.
+              </p>
+              <div class="mt-2 p-2.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/80 text-xs text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                <i class="fa-solid fa-ticket text-emerald-600 flex-shrink-0"></i>
+                <span>Mã đăng ký của bạn: <strong class="font-mono text-sm">${escHtml(result.reg_code)}</strong> (vui lòng lưu lại để đối chiếu)</span>
+              </div>
+              <div class="mt-2 p-2.5 rounded-lg bg-emerald-100/70 dark:bg-emerald-950/60 border border-emerald-300/60 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-2">
+                <i class="fa-solid fa-envelope-circle-check text-emerald-600 dark:text-emerald-400 text-sm flex-shrink-0"></i>
+                <span>Email xác nhận sẽ được gửi tới <strong>${escHtml(email)}</strong>. Vui lòng kiểm tra hộp thư đến hoặc mục Spam/Quảng cáo.</span>
+              </div>
+              <div class="mt-2 p-2.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/80 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                <i class="fa-solid fa-clock text-emerald-600 flex-shrink-0"></i>
+                <span>Chuyên viên tư vấn Khoa CNTT - ĐH Lạc Hồng sẽ gọi điện xác nhận ưu đãi và gửi lịch học qua Zalo trong <strong>15 phút</strong>.</span>
+              </div>
+            </div>
+          </div>
+        `;
+        successBox.classList.remove('hidden');
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      form.reset();
+      // Cho phép đăng ký thêm khóa khác sau vài giây
+      setTimeout(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+          submitBtn.classList.add('bg-accent-500', 'hover:bg-accent-600', 'animate-pulse-subtle');
+          submitBtn.classList.remove('bg-emerald-600');
+        }
+      }, 6000);
+    }
+
+    // 4. Testimonials Horizontal Slider Control
+    function scrollTestimonials(direction) {
+      const track = document.getElementById('testimonialsTrack');
+      if (!track) return;
+
+      // Calculate scroll distance based on first card's width + gap
+      const firstCard = track.querySelector('.snap-start');
+      const cardWidth = firstCard ? firstCard.offsetWidth + 20 : 320;
+
+      if (direction === 'next') {
+        // If at the end, smoothly loop back to start
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+          track.scrollTo({left: 0, behavior: 'smooth'});
+        } else {
+          track.scrollBy({left: cardWidth, behavior: 'smooth'});
+        }
+      } else {
+        if (track.scrollLeft <= 10) {
+          track.scrollTo({left: track.scrollWidth, behavior: 'smooth'});
+        } else {
+          track.scrollBy({left: -cardWidth, behavior: 'smooth'});
+        }
+      }
+    }
+
+    // Optional auto-slide every 5 seconds (pauses on mouse hover)
+    let autoSlideInterval = setInterval(() => scrollTestimonials('next'), 5000);
+    const trackElem = document.getElementById('testimonialsTrack');
+    if (trackElem) {
+      trackElem.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+      trackElem.addEventListener('mouseleave', () => {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(() => scrollTestimonials('next'), 5000);
+      });
+    }
+
+    // 5. Floating Hotline Bubble Toggle
+    function toggleHotlineBubble() {
+      const flyout = document.getElementById('hotlineFlyout');
+      if (!flyout) return;
+      flyout.classList.toggle('hidden');
+      flyout.classList.toggle('flex');
+    }
+
+    // Auto-close hotline flyout when clicking outside
+    document.addEventListener('click', function(e) {
+      const hotlineAside = document.getElementById('hotlineAside');
+      const flyout = document.getElementById('hotlineFlyout');
+      if (hotlineAside && flyout && !flyout.classList.contains('hidden')) {
+        if (!hotlineAside.contains(e.target)) {
+          flyout.classList.add('hidden');
+          flyout.classList.remove('flex');
+        }
+      }
+    });
+
+    // ================= 6. BRAND COLOR THEMES SWITCHER (#013d88, #e0b341, #8d1d41, #ffffff) =================
+    const brandThemesMap = {
+      blue: { hex: '#013d88', label: 'Xanh LHU' },
+      gold: { hex: '#e0b341', label: 'Vàng LHU' },
+      maroon: { hex: '#8d1d41', label: 'Đỏ ASU' },
+      white: { hex: '#ffffff', label: 'Trắng Minimalist' }
+    };
+
+    function applyBrandTheme(themeName) {
+      if (!brandThemesMap[themeName]) themeName = 'blue';
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('brand-theme', themeName);
+
+      // Update indicator dots in navbar and floating controls
+      const colorHex = brandThemesMap[themeName].hex;
+      const navDot = document.getElementById('activeColorDotNav');
+      const floatDot = document.getElementById('activeColorDotFloat');
+      if (navDot) navDot.style.backgroundColor = colorHex;
+      if (floatDot) floatDot.style.backgroundColor = colorHex;
+
+      // Update checkmarks in both dropdown and floating palette
+      ['blue', 'gold', 'maroon', 'white'].forEach(t => {
+        const checkNav = document.getElementById(`check-${t}`);
+        const checkFloat = document.getElementById(`float-check-${t}`);
+        if (checkNav) {
+          if (t === themeName) checkNav.classList.remove('hidden');
+          else checkNav.classList.add('hidden');
+        }
+        if (checkFloat) {
+          if (t === themeName) checkFloat.classList.remove('hidden');
+          else checkFloat.classList.add('hidden');
+        }
+      });
+
+      // Close open menus
+      const navMenu = document.getElementById('colorPaletteMenu');
+      const floatMenu = document.getElementById('floatingPaletteMenu');
+      if (navMenu) navMenu.classList.add('hidden');
+      if (floatMenu) floatMenu.classList.add('hidden');
+    }
+
+    function toggleColorPaletteDropdown() {
+      const menu = document.getElementById('colorPaletteMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function toggleFloatingPalette() {
+      const menu = document.getElementById('floatingPaletteMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // Initialize brand theme indicators on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedTheme = localStorage.getItem('brand-theme') || 'blue';
+      applyBrandTheme(savedTheme);
+    });
+
+    // Close palette menus when clicking outside
+    document.addEventListener('click', function(e) {
+      const navContainer = document.getElementById('colorPaletteDropdownContainer');
+      const navMenu = document.getElementById('colorPaletteMenu');
+      if (navContainer && navMenu && !navMenu.classList.contains('hidden')) {
+        if (!navContainer.contains(e.target)) {
+          navMenu.classList.add('hidden');
+        }
+      }
+
+      const floatContainer = document.getElementById('floatingColorContainer');
+      const floatMenu = document.getElementById('floatingPaletteMenu');
+      if (floatContainer && floatMenu && !floatMenu.classList.contains('hidden')) {
+        if (!floatContainer.contains(e.target)) {
+          floatMenu.classList.add('hidden');
+        }
+      }
+    });
+
+    // ================= 7. RECENT REGISTRATIONS SOCIAL PROOF TOAST (5s CYCLE) =================
+    const recentRegistrations = [
+      {
+        name: 'Nguyễn Thanh T***',
+        role: 'Kế toán Tổng hợp &bull; Đồng Nai',
+        course: 'Đã đăng ký Combo Trọn Bộ 4 Khóa Học',
+        initials: 'TT',
+        time: 'Vừa xong',
+        gradient: 'from-brand-600 to-indigo-700'
+      },
+      {
+        name: 'Trần Hoàng M***',
+        role: 'Chuyên viên Marketing &bull; TP.HCM',
+        course: 'Đã đăng ký Khóa Landing Page Tối Ưu CRO',
+        initials: 'HM',
+        time: '1 phút trước',
+        gradient: 'from-purple-600 to-pink-600'
+      },
+      {
+        name: 'Lê Văn Đ***',
+        role: 'Quản lý Kho Dữ liệu &bull; Bình Dương',
+        course: 'Đã đăng ký Khóa Trực Quan Hóa Power BI',
+        initials: 'VĐ',
+        time: '3 phút trước',
+        gradient: 'from-emerald-600 to-teal-700'
+      },
+      {
+        name: 'Phạm Thị M***',
+        role: 'Sinh viên QTKD - ĐH Lạc Hồng',
+        course: 'Đã đăng ký Khóa Pivot Table & Excel Nâng Cao',
+        initials: 'TM',
+        time: '2 phút trước',
+        gradient: 'from-accent-600 to-amber-600'
+      },
+      {
+        name: 'Đặng Tuấn A***',
+        role: 'Giám đốc Điều hành &bull; Đồng Nai',
+        course: 'Đã đăng ký Combo Trọn Bộ 4 Khóa Học',
+        initials: 'TA',
+        time: '5 phút trước',
+        gradient: 'from-blue-700 to-cyan-600'
+      },
+      {
+        name: 'Vũ Bích N***',
+        role: 'Chuyên viên Nhân sự &bull; TP.HCM',
+        course: 'Đã đăng ký Khóa Quản Trị Dữ Liệu Doanh Nghiệp',
+        initials: 'BN',
+        time: '4 phút trước',
+        gradient: 'from-indigo-600 to-purple-700'
+      },
+      {
+        name: 'Hoàng Quốc K***',
+        role: 'Sinh viên Khoa CNTT - LHU',
+        course: 'Đã đăng ký Combo Trọn Bộ 4 Khóa Học',
+        initials: 'QK',
+        time: 'Vừa xong',
+        gradient: 'from-brand-700 to-blue-600'
+      },
+      {
+        name: 'Ngô Thu H***',
+        role: 'Kế toán Thuế &bull; TP. Biên Hòa',
+        course: 'Đã đăng ký Khóa Pivot Table & Excel Nâng Cao',
+        initials: 'TH',
+        time: '6 phút trước',
+        gradient: 'from-teal-600 to-emerald-600'
+      }
+    ];
+
+    let registrationToastIndex = 0;
+    let toastTimeout = null;
+    let toastNextTimeout = null;
+    let isToastHovered = false;
+
+    function showRegistrationToast() {
+      const toast = document.getElementById('registrationToast');
+      if (!toast) return;
+
+      const item = recentRegistrations[registrationToastIndex];
+      registrationToastIndex = (registrationToastIndex + 1) % recentRegistrations.length;
+
+      // Update content
+      const userElem = document.getElementById('toastUser');
+      const roleElem = document.getElementById('toastRole');
+      const courseElem = document.getElementById('toastCourse');
+      const timeElem = document.getElementById('toastTime');
+      const initialsElem = document.getElementById('toastInitials');
+      const avatarElem = document.getElementById('toastAvatar');
+
+      if (userElem) userElem.textContent = item.name;
+      if (roleElem) roleElem.innerHTML = item.role;
+      if (courseElem) courseElem.textContent = item.course;
+      if (timeElem) timeElem.textContent = item.time;
+      if (initialsElem) initialsElem.textContent = item.initials;
+      if (avatarElem) {
+        avatarElem.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center font-black text-xs sm:text-sm shadow-sm`;
+      }
+
+      // Slide Up & Fade In
+      toast.classList.remove('translate-y-6', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+      // Schedule hide after 4.5 seconds (unless hovered)
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        if (!isToastHovered) {
+          hideRegistrationToast();
+        }
+      }, 4500);
+    }
+
+    function hideRegistrationToast() {
+      const toast = document.getElementById('registrationToast');
+      if (!toast) return;
+
+      toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      toast.classList.add('translate-y-6', 'opacity-0', 'pointer-events-none');
+
+      // Schedule next toast in 5 seconds
+      clearTimeout(toastNextTimeout);
+      toastNextTimeout = setTimeout(showRegistrationToast, 5000);
+    }
+
+    function dismissRegistrationToast() {
+      hideRegistrationToast();
+    }
+
+    // Hover pause behavior
+    const toastElement = document.getElementById('registrationToast');
+    if (toastElement) {
+      toastElement.addEventListener('mouseenter', () => {
+        isToastHovered = true;
+      });
+      toastElement.addEventListener('mouseleave', () => {
+        isToastHovered = false;
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(hideRegistrationToast, 2000);
+      });
+    }
+
+    // Start first toast 5 seconds after page load
+    setTimeout(showRegistrationToast, 5000);
+  </script>
+</body>
+
+</html>
