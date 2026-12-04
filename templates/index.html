@@ -302,7 +302,7 @@
             <span class="text-[10.5px] sm:text-xs xl:text-sm font-black text-brand-700 dark:text-brand-300 uppercase tracking-tight leading-tight whitespace-nowrap">
               Trường Đại Học Lạc Hồng
             </span>
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[7.5px] sm:text-[9px] xl:text-[10px] font-black uppercase tracking-wider bg-maroon-600 text-white shadow-xs flex-shrink-0 whitespace-nowrap">
+            <span class="inline-flex xl:hidden items-center gap-1 px-1.5 py-0.5 rounded-full text-[7.5px] sm:text-[9px] xl:text-[10px] font-black uppercase tracking-wider bg-maroon-600 text-white shadow-xs flex-shrink-0 whitespace-nowrap">
               <i class="fa-solid fa-flag-usa text-[6.5px] sm:text-[8px]"></i> POWERED BY ASU
             </span>
           </div>
@@ -317,13 +317,29 @@
       </a>
 
       <!-- Desktop Menu Links (Single-Line, Balanced & Clean) -->
-      <nav class="hidden lg:flex items-center gap-1 xl:gap-2.5 2xl:gap-4 font-semibold text-slate-700 dark:text-slate-200 text-xs xl:text-sm whitespace-nowrap flex-shrink-0">
-        <a href="#khoa-hoc" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">4 Khóa Học</a>
-        <a href="#social-proof" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Kết Quả Học Viên</a>
-        <a href="#bang-gia" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Bảng Giá Ưu Đãi</a>
-        <a href="#cam-ket" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Cam Kết Vàng</a>
-        <a href="#lo-trinh-ai" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Lộ Trình AI</a>
+      <nav class="hidden xl:flex items-center gap-1 2xl:gap-1.5 font-semibold text-slate-700 dark:text-slate-200 text-sm whitespace-nowrap flex-shrink-0">
+        <a href="#khoa-hoc" class="whitespace-nowrap px-2 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">4 Khóa Học</a>
+        <a href="#social-proof" class="whitespace-nowrap px-2 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Kết Quả Học Viên</a>
+        <a href="#bang-gia" class="whitespace-nowrap px-2 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Bảng Giá Ưu Đãi</a>
+        <a href="#cam-ket" class="whitespace-nowrap px-2 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Cam Kết Vàng</a>
+        <a href="#lo-trinh-ai" class="whitespace-nowrap px-2 py-1.5 rounded-lg hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors">Lộ Trình AI</a>
       </nav>
+
+      <!-- Menu thu gọn cho màn hình dưới 1280px (menu ngang chỉ hiện từ xl để không đè logo) -->
+      <details class="xl:hidden relative flex-shrink-0 ml-auto" id="menuGon">
+        <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center gap-2 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold text-sm" aria-label="Mở menu">
+          <i class="fa-solid fa-bars"></i><span class="hidden md:inline">Menu</span>
+        </summary>
+        <div class="absolute right-0 mt-2 w-60 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg font-semibold text-sm text-slate-700 dark:text-slate-200 z-50">
+          <a href="#khoa-hoc" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">4 Khóa Học</a>
+          <a href="#social-proof" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Kết Quả Học Viên</a>
+          <a href="#bang-gia" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Bảng Giá Ưu Đãi</a>
+          <a href="#cam-ket" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Cam Kết Vàng</a>
+          <a href="#lo-trinh-ai" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Lộ Trình AI</a>
+          <a href="#dang-ky" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Nhận Ưu Đãi</a>
+        </div>
+      </details>
+      <script>document.addEventListener('click',e=>{const m=document.getElementById('menuGon');if(m&&m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false});</script>
 
       <!-- Header Actions: Color Palette Selector + Dark/Light Mode Toggle + CTA (Ẩn trên Mobile để không đè Logo & Tên trường) -->
       <div class="hidden sm:flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
