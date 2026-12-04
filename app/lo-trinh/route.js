@@ -4,15 +4,21 @@ import { promises as fs } from "fs";
 import path from "path";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
+const isDev = process.env.NODE_ENV !== "production";
 let cached;
 
 export async function GET() {
-  cached ??= await fs.readFile(path.join(process.cwd(), "templates", "lo-trinh.html"), "utf8");
-  return new Response(cached, {
+  // Khi chạy thử (next dev) luôn đọc lại tệp để thấy ngay thay đổi; bản chạy thật thì đọc một lần.
+  const html = isDev || !cached
+    ? await fs.readFile(path.join(process.cwd(), "templates", "lo-trinh.html"), "utf8")
+    : cached;
+  if (!isDev) cached = html;
+  return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "public, max-age=300",
+      "Cache-Control": isDev ? "no-store" : "public, max-age=300",
     },
   });
 }
