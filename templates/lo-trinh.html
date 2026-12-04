@@ -93,6 +93,44 @@ h3{font-size:19px;font-weight:700}
 .ext{margin-top:12px;font-size:14.5px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
 .panel .note{font-size:13px;opacity:.75;margin-top:12px}
 .panel .btn{margin-top:14px;width:100%}
+/* sơ đồ học trước – học sau */
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.fwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fwrap svg{display:block}
+.fn{cursor:pointer}
+.fn rect{fill:var(--card);stroke:var(--fc);stroke-width:2;transition:opacity .2s}
+.fn text{fill:var(--ink);font:600 13px "Be Vietnam Pro",sans-serif}
+.fn text.cd{fill:var(--fc2);font-weight:800;font-size:12px}
+.fn:focus{outline:none}
+.fn:focus-visible rect{stroke-width:4}
+.fe{fill:none;stroke:var(--line);stroke-width:2}
+.fe.r{stroke-dasharray:5 5}
+.fl{fill:var(--mut);font:700 13px "Be Vietnam Pro",sans-serif}
+.fs .fn:not(.a):not(.d):not(.me) rect{stroke-opacity:.3}
+.fs .fn:not(.a):not(.d):not(.me) text{opacity:.35}
+.fs .fn.a rect{fill:var(--fc)}
+.fs .fn.a text{fill:#fff}
+.fs .fn.d rect{fill:color-mix(in srgb,var(--fc) 18%,var(--card))}
+.fs .fn.me rect{fill:var(--gold);stroke:#0f1b33;stroke-width:3}
+.fs .fn.me text{fill:#0f1b33}
+.fs .fe{opacity:.18}
+.fs .fe.on{opacity:1;stroke:var(--ink)}
+.fp{position:sticky;top:8px;z-index:2;border-radius:14px;background:var(--soft);border:1px solid var(--line);padding:14px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.1fr) auto;gap:6px 22px;align-items:start;box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+.fp h4:first-child{margin-top:0}
+.fp code{font:800 13px/1 "Be Vietnam Pro",sans-serif;color:var(--blue2)}
+.fp h3{font-size:18px;margin:6px 0 4px}
+.fp h4{font-size:14px;margin:14px 0 6px;color:var(--mut)}
+.fp .cs{display:flex;flex-wrap:wrap;gap:6px}
+.fp .cs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 10px;font:inherit;font-size:13.5px;cursor:pointer}
+.fp .cs button.m{background:var(--blue);border-color:var(--blue);color:#fff}
+.fp .cs button:hover{border-color:var(--blue2)}
+.fp p{margin:0;font-size:14px;color:var(--mut)}
+.fp .btn{background:var(--blue);color:#fff;align-self:center;white-space:nowrap}
+.fkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.fkey span{display:inline-flex;align-items:center;gap:6px}
+.fkey i{display:inline-block;width:22px;height:12px;border-radius:4px;border:2px solid var(--mut)}
+@media(max-width:980px){.fp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.fp{position:static;grid-template-columns:minmax(0,1fr)}.fp .btn{width:100%}}
 /* nhóm khoá */
 .groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .gc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);scroll-margin-top:16px}
@@ -209,6 +247,7 @@ footer p{margin:0}
   <nav class="nav" aria-label="Điều hướng">
    <a class="brand" href="/"><i>LHU</i><span>Khoa Công nghệ Thông tin<small>Trường Đại học Lạc Hồng · Đào tạo ngắn hạn</small></span></a>
    <a class="l" href="#lo-trinh">Lộ trình</a>
+   <a class="l" href="#truoc-sau">Trước – sau</a>
    <a class="l" href="#nhom-khoa">8 nhóm khoá</a>
    <a class="l" href="#tu-kiem">Tự kiểm</a>
    <a class="l" href="#toi-muon">Tôi muốn…</a>
@@ -241,6 +280,18 @@ footer p{margin:0}
    </div>
   </div>
   <aside class="panel" id="panel" aria-live="polite"></aside>
+ </div>
+</section>
+
+<section class="band" id="truoc-sau" style="border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2>Sơ đồ học trước – học sau</h2>
+  <p class="lead">Chọn một khoá trên sơ đồ: khoá đó, các khoá cần học trước và các khoá học tiếp được sẽ sáng lên. Mỗi hàng là một nhóm khoá; đi từ trái sang phải là thứ tự học.</p>
+  <div class="flow">
+   <aside class="fp" id="fp" aria-live="polite"></aside>
+   <div><div class="fwrap" id="fwrap"></div>
+    <div class="fkey"><span><i style="background:var(--gold);border-color:#0f1b33"></i>Khoá đang chọn</span><span><i style="background:var(--mut)"></i>Cần học trước</span><span><i style="background:color-mix(in srgb,var(--mut) 25%,transparent)"></i>Học tiếp được</span><span>Nét liền: bắt buộc · nét đứt: nên học</span></div></div>
+  </div>
  </div>
 </section>
 
@@ -418,6 +469,61 @@ const fromHash=()=>{const h=location.hash.slice(1);
  closeC(true);if(P.some(p=>p[0]===h)){show(h);document.getElementById('lo-trinh').scrollIntoView({block:'start'});return true}return false};
 show('van-phong');fromHash();
 addEventListener('hashchange',fromHash);
+// sơ đồ học trước – học sau
+const SL={'CB-01':'Trợ lý AI','CB-02':'NotebookLM','CB-03':'Hình ảnh, slide','CB-04':'Bảng số, báo cáo','CB-05':'Ứng dụng nhỏ','04-01':'Giao việc Agent','04-02':'Văn bản loạt','04-03':'Skill','04-04':'Bảng lương','04-05':'Google Sheets','04-06':'Quy trình tự chạy','05-01':'Nền n8n','05-02':'Email đến','05-03':'Báo cáo tự gửi','05-04':'Chatbot Zalo','05-05':'Nội dung đa kênh','05-06':'Trợ lý điều hành','06-01':'Nền Cowork','06-02':'Văn bản loạt','06-03':'Skill','06-04':'Bảng tính','06-05':'Project, kết nối','06-06':'Báo cáo','06-07':'Tác vụ định kỳ','07-01':'Nền phân tích','07-02':'Ghép bảng','07-03':'Chẩn đoán','07-04':'Dự báo','07-05':'Dashboard nhanh','07-06':'Power BI mô hình','07-07':'Power BI DAX','14-01':'Agent + AutoCAD','14-02':'Skill bản vẽ','14-03':'Xây dựng','14-04':'Nội thất','14-05':'Cơ khí','CH-01':'Chatbot n8n','CH-02':'Lên Fanpage','03-01':'Trò chơi đầu tay','03-02':'Web tĩnh','03-03':'Next.js, GitHub','03-04':'Supabase','03-05':'Lên mạng'};
+// [trước, sau, 'm' bắt buộc | 'r' nên học]
+const E=[['CB-01','CB-02','m'],['CB-01','CB-03','m'],['CB-01','CB-04','m'],['CB-01','CB-05','m'],
+['04-01','04-02','m'],['04-01','04-03','m'],['04-02','04-03','r'],['04-01','04-04','m'],['04-01','04-05','m'],['04-03','04-06','m'],['04-04','04-06','m'],
+['06-01','06-02','m'],['06-01','06-03','m'],['06-01','06-04','m'],['06-01','06-05','m'],['06-03','06-05','r'],['06-01','06-06','m'],['06-01','06-07','m'],['06-05','06-07','r'],
+['05-01','05-02','m'],['05-01','05-03','m'],['05-01','05-04','m'],['05-01','05-05','m'],['05-01','05-06','m'],['05-02','05-06','r'],['05-03','05-06','r'],
+['CH-01','CH-02','m'],
+['07-01','07-02','m'],['07-01','07-03','m'],['07-02','07-03','r'],['07-03','07-04','m'],['07-03','07-05','m'],['07-06','07-07','m'],
+['14-01','14-02','m'],['14-02','14-03','m'],['14-02','14-04','m'],['14-02','14-05','m'],
+['03-01','03-02','m'],['03-02','03-03','m'],['03-03','03-04','m'],['03-04','03-05','m'],
+['CB-01','04-01','r'],['CB-01','06-01','r'],['CB-01','CH-01','r'],['CB-01','14-01','r'],['CB-05','03-01','r'],['CB-04','07-01','r'],
+['04-01','05-01','r'],['04-01','07-01','r'],['06-01','05-01','r'],['06-01','07-01','r'],['04-03','14-02','r'],['06-03','14-02','r']];
+const LO=['CB','04','06','05','CH','07','14','03'],OFF={CB:0,'04':1,'06':1,'05':2,CH:2,'07':2,'14':2,'03':2};
+{
+ const lv={},pos={},NW=138,NH=38,CW=160,RH=46,LX=104,TOP=20;
+ const inG=E.filter(e=>e[0].split('-')[0]===e[1].split('-')[0]);
+ Object.keys(SL).forEach(c=>lv[c]=0);
+ for(let k=0;k<8;k++)inG.forEach(([a,b])=>{lv[b]=Math.max(lv[b],lv[a]+1)});
+ let y=TOP,lanes=[],maxX=0;
+ LO.forEach(g=>{const cs=Object.keys(SL).filter(c=>c.split('-')[0]===g);const by={};cs.forEach(c=>(by[lv[c]]=by[lv[c]]||[]).push(c));const rows=Math.max(...Object.values(by).map(a=>a.length));
+  Object.entries(by).forEach(([l,a])=>a.forEach((c,i)=>{const x=LX+(OFF[g]+ +l)*CW;pos[c]=[x,y+i*RH+(rows-a.length)*RH/2];maxX=Math.max(maxX,x+NW)}));
+  lanes.push([g,y,rows]);y+=rows*RH+18});
+ const W=maxX+20,H=y;
+ const col=c=>G.find(g=>g.k===c.split('-')[0]).col;
+ const path=([a,b])=>{const[x1,y1]=pos[a],[x2,y2]=pos[b];const sx=x1+NW,sy=y1+NH/2,ex=x2,ey=y2+NH/2;
+  if(x2<=x1+NW-1){return `M${x1+NW/2},${y1+NH} C${x1+NW/2},${(y1+NH+y2)/2} ${x2+NW/2},${(y1+NH+y2)/2} ${x2+NW/2},${y2}`}
+  const m=(sx+ex)/2;return `M${sx},${sy} C${m},${sy} ${m},${ey} ${ex},${ey}`};
+ $('fwrap').innerHTML=`<svg id="fsvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sơ đồ thứ tự học các khoá">
+ ${lanes.map(([g,yy,r],i)=>`<rect x="0" y="${yy-9}" width="${W}" height="${r*RH+18}" fill="${i%2?'transparent':'var(--soft)'}"/><text class="fl" x="14" y="${yy+r*RH/2-2}" style="fill:${G.find(x=>x.k===g).col}">AI-${g}</text><text class="fl" x="14" y="${yy+r*RH/2+15}" style="font-weight:500;font-size:12px">${G.find(x=>x.k===g).c.length} khoá</text>`).join('')}
+ ${E.map((e,i)=>`<path class="fe ${e[2]}" data-i="${i}" d="${path(e)}"/>`).join('')}
+ ${Object.keys(SL).map(c=>`<g class="fn" data-c="${c}" tabindex="0" role="button" aria-label="AI-${c} ${SL[c]}" transform="translate(${pos[c][0]},${pos[c][1]})" style="--fc:${col(c)};--fc2:light-dark(${col(c)},color-mix(in srgb,${col(c)} 55%,white))"><rect width="${NW}" height="${NH}" rx="9"/><text class="cd" x="10" y="16">${c}</text><text x="10" y="32">${SL[c]}</text></g>`).join('')}</svg>`;
+ const up=c=>{const r=new Set,st=[c];while(st.length){const x=st.pop();E.forEach(([a,b])=>{if(b===x&&!r.has(a)){r.add(a);st.push(a)}})}return r};
+ const upM=c=>{const r=new Set,st=[c];while(st.length){const x=st.pop();E.forEach(([a,b,t])=>{if(t==='m'&&b===x&&!r.has(a)){r.add(a);st.push(a)}})}return r};
+ const dn=c=>{const r=new Set,st=[c];while(st.length){const x=st.pop();E.forEach(([a,b])=>{if(a===x&&!r.has(b)){r.add(b);st.push(b)}})}return r};
+ const ord=a=>[...a].sort((x,y)=>pos[x][0]-pos[y][0]||pos[x][1]-pos[y][1]);
+ const chip=(c,m)=>`<button type="button" data-c="${c}"${m?' class="m"':''}>AI-${c} ${SL[c]}</button>`;
+ function pick(c){
+  const A=up(c),M=upM(c),Dn=dn(c),next=E.filter(e=>e[0]===c).map(e=>e[1]);
+  const sv=$('fsvg');sv.classList.add('fs');
+  sv.querySelectorAll('.fn').forEach(n=>{const k=n.dataset.c;n.classList.toggle('me',k===c);n.classList.toggle('a',A.has(k));n.classList.toggle('d',Dn.has(k))});
+  sv.querySelectorAll('.fe').forEach(p=>{const[a,b]=E[+p.dataset.i];p.classList.toggle('on',(a===c||A.has(a))&&(b===c||A.has(b))||(a===c||Dn.has(a))&&(b===c||Dn.has(b)))});
+  const rec=ord([...A].filter(x=>!M.has(x)));
+  $('fp').innerHTML=`<div><code>AI-${c}</code><h3>${C[c].t}</h3><p>${C[c].b} buổi · nhóm AI-${C[c].g.k}</p></div>
+  <div><h4>Bắt buộc học trước</h4>${M.size?`<div class="cs">${ord(M).map(x=>chip(x,1)).join('')}</div>`:'<p>Không có. Có thể học ngay.</p>'}
+  ${rec.length?`<h4>Nên học trước</h4><div class="cs">${rec.map(x=>chip(x)).join('')}</div>`:''}</div>
+  <div><h4>Học xong có thể học tiếp</h4>${next.length?`<div class="cs">${ord(next).map(x=>chip(x)).join('')}</div>`:'<p>Đây là khoá cuối của nhánh.</p>'}</div>
+  <a class="btn" href="#AI-${c}">Xem giới thiệu khoá</a>`;
+ }
+ $('fwrap').addEventListener('click',e=>{const n=e.target.closest('.fn');if(n)pick(n.dataset.c)});
+ $('fwrap').addEventListener('keydown',e=>{const n=e.target.closest('.fn');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(n.dataset.c)}});
+ $('fp').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;pick(b.dataset.c);const n=$('fsvg').querySelector(`.fn[data-c="${b.dataset.c}"]`);const w=$('fwrap');w.scrollTo({left:Math.max(0,pos[b.dataset.c][0]-w.clientWidth/2+NW/2),behavior:'smooth'})});
+ pick('04-06');
+ { const w=$('fwrap');w.scrollLeft=Math.max(0,pos['04-06'][0]-w.clientWidth/2); }
+}
 // tự kiểm
 let qi=0,out=null;
 function quiz(){
