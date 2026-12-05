@@ -36,6 +36,7 @@ ADMIN_PASSWORD=...   # đổi mật khẩu này trước khi đưa lên mạng
 | `app/api/register` | API công khai nhận form “Điền thông tin đăng ký học” → bảng `registrations` |
 | `app/api/admin/*` | API: đăng nhập, CRUD khóa học, cập nhật setting, quản lý đăng ký (+ xuất CSV) |
 | `app/khoa-hoc/[code]` | Trang chi tiết khóa học |
+| `app/lo-trinh`, `templates/lo-trinh.html` | Trang lộ trình các khoá học AI (`/lo-trinh`, chi tiết từng khoá `/lo-trinh#AI-04-04`); trang tĩnh, dữ liệu khoá nằm trong khối `<script>` cuối tệp |
 | `lib/db.js`, `lib/content.js` | Kết nối & truy vấn SQL Server (`courses`, `site_settings`) |
 | `lib/categories.js` | Danh mục khóa học (bảng `course_categories`) |
 | `lib/render.js` | Sinh HTML các mục động (giữ nguyên class Tailwind gốc) |
