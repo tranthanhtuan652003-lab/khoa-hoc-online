@@ -263,6 +263,7 @@
 <body
   class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
 
+  <!--@@BEGIN:legacy_offer_banner@@-->
   <!-- ================= TOP NOTIFICATION BAR ================= -->
   <aside
     class="bg-gradient-to-r from-brand-950 via-brand-900 to-indigo-950 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium shadow-inner border-b border-brand-800/50">
@@ -279,6 +280,8 @@
       </a>
     </div>
   </aside>
+
+  <!--@@END:legacy_offer_banner@@-->
 
   <!-- ================= NAVIGATION BAR ================= -->
   <header
@@ -336,7 +339,9 @@
           <a href="#bang-gia" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Bảng Giá Ưu Đãi</a>
           <a href="#cam-ket" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Cam Kết Vàng</a>
           <a href="#lo-trinh-ai" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Lộ Trình AI</a>
+          <!--@@BEGIN:legacy_offer_menu@@-->
           <a href="#dang-ky" class="block px-4 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-brand-400">Nhận Ưu Đãi</a>
+          <!--@@END:legacy_offer_menu@@-->
         </div>
       </details>
       <script>document.addEventListener('click',e=>{const m=document.getElementById('menuGon');if(m&&m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false});</script>
@@ -420,6 +425,7 @@
           <i id="themeIcon" class="fa-solid fa-moon"></i>
         </button>
 
+        <!--@@BEGIN:legacy_offer_nav@@-->
         <!-- High-Conversion Quick Register CTA Button -->
         <a href="#dang-ky"
           class="inline-flex items-center justify-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-black text-white bg-brand-600 hover:bg-brand-700 shadow-sm hover:shadow transition transform active:scale-95 whitespace-nowrap">
@@ -427,9 +433,11 @@
           <span class="sm:hidden">Đăng Ký</span>
           <span class="hidden sm:inline">Nhận Ưu Đãi</span>
         </a>
+        <!--@@END:legacy_offer_nav@@-->
       </div>
     </div>
 
+    <!--@@BEGIN:legacy_offer_mobile@@-->
     <!-- Mobile Sticky Registration Bar (Chỉ hiển thị trên Mobile - Ngay dưới Header Brand) -->
     <div
       class="block sm:hidden border-t border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 py-2 shadow-xs transition-colors duration-200">
@@ -451,6 +459,7 @@
         </a>
       </div>
     </div>
+    <!--@@END:legacy_offer_mobile@@-->
   </header>
 
   <main>
@@ -791,6 +800,7 @@
     </div>
   </footer>
 
+  <!--@@BEGIN:legacy_registration_toast@@-->
   <!-- ================= RECENT REGISTRATION SOCIAL PROOF TOAST (ABOVE HOTLINE) ================= -->
   <aside 
     id="registrationToast" 
@@ -845,6 +855,7 @@
     </div>
   </aside>
 
+  <!--@@END:legacy_registration_toast@@-->
   <!-- ================= FLOATING BOTTOM-LEFT HOTLINE BUBBLE ================= -->
   <aside id="hotlineAside" class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 flex items-center gap-2.5">
     <!-- Circular Phone Icon Bubble (Default view) -->
@@ -1036,6 +1047,9 @@
       form.querySelectorAll('.field-invalid').forEach((el) => {
         el.classList.remove('field-invalid', 'border-red-500', 'ring-2', 'ring-red-500/30');
         el.removeAttribute('aria-invalid');
+        const descriptions = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== `${el.id}-error`);
+        if (descriptions.length) el.setAttribute('aria-describedby', descriptions.join(' '));
+        else el.removeAttribute('aria-describedby');
       });
       const box = document.getElementById('formErrorMessage');
       if (box) { box.classList.add('hidden'); box.textContent = ''; }
@@ -1044,24 +1058,30 @@
     function showFormErrors(form, errors, message) {
       const map = { fullname: 'fullname', phone: 'phone', email: 'email', course_code: 'course_select' };
       let first = null;
+      let generalError = '';
       for (const key in (errors || {})) {
         const input = document.getElementById(map[key] || '');
-        if (!input) continue;
+        if (!input || input.closest('[hidden]')) {
+          generalError ||= errors[key];
+          continue;
+        }
         input.classList.add('field-invalid', 'border-red-500', 'ring-2', 'ring-red-500/30');
         input.setAttribute('aria-invalid', 'true');
         const p = document.createElement('p');
+        p.id = `${input.id}-error`;
         p.dataset.fieldError = '1';
         p.className = 'mt-1 text-xs font-semibold text-red-600 dark:text-red-400';
         p.textContent = errors[key];
-        input.closest('.relative').after(p);
+        (input.closest('.relative') || input).after(p);
+        input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' '));
         first = first || input;
       }
-      if (first) { first.focus(); return; }
       const box = document.getElementById('formErrorMessage');
-      if (box) {
-        box.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> ' + escHtml(message || 'Có lỗi xảy ra, vui lòng thử lại.');
+      if (box && (!first || generalError)) {
+        box.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1"></i> ' + escHtml(generalError || message || 'Có lỗi xảy ra, vui lòng thử lại.');
         box.classList.remove('hidden');
       }
+      (first || box)?.focus();
     }
 
     async function handleFormSubmit(e) {
@@ -1069,7 +1089,10 @@
 
       const form = e.target;
       const submitBtn = form.querySelector('button[type="submit"]');
-      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (!submitBtn || submitBtn.disabled) return;
+      const originalBtnHtml = submitBtn.innerHTML;
+      const originalBtnClasses = submitBtn.className;
+      const aiRegistration = form.hasAttribute('data-ai-registration');
       clearFormErrors(form);
 
       const fullname = document.getElementById('fullname')?.value.trim() || '';
@@ -1077,10 +1100,8 @@
       const email = document.getElementById('email')?.value.trim() || '';
       const courseSelect = document.getElementById('course_select');
       const selectedOpt = courseSelect ? courseSelect.options[courseSelect.selectedIndex] : null;
-      const courseText = (selectedOpt ? selectedOpt.text : '').replace(/⭐/g, '').trim();
       const modeRadio = form.querySelector('input[name="learning_mode"]:checked');
       const learningMode = modeRadio ? modeRadio.value : 'online';
-      const learningModeText = learningMode === 'offline' ? 'Offline Tại Phòng Lab (ĐH Lạc Hồng)' : 'Online Tương Tác Qua Zoom';
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -1108,17 +1129,20 @@
         return;
       }
 
+      const courseText = result.course_name || (selectedOpt?.text || '').replace(/⭐/g, '').trim();
+      const learningModeText = result.learning_mode || (learningMode === 'offline' ? 'Offline Tại Phòng Lab (ĐH Lạc Hồng)' : 'Online Tương Tác Qua Zoom');
       const registrationData = {
         reg_code: result.reg_code,
+        course_code: result.course_code || courseSelect?.value || '',
         time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
         name: fullname,
         phone: phone,
         email: email,
         course: courseText,
-        price: result.price_text || (selectedOpt && selectedOpt.dataset.price) || '',
+        price: result.price_text ?? selectedOpt?.dataset.price ?? '',
         learning_mode: learningModeText,
         status: 'Mới đăng ký',
-        note: 'Chờ liên hệ xác nhận trong 15p'
+        note: aiRegistration ? 'Chờ Khoa liên hệ xác nhận' : 'Chờ liên hệ xác nhận trong 15p'
       };
 
       // 2. Sao lưu LocalStorage
@@ -1170,10 +1194,10 @@
                 <i class="fa-solid fa-envelope-circle-check text-emerald-600 dark:text-emerald-400 text-sm flex-shrink-0"></i>
                 <span>Email xác nhận sẽ được gửi tới <strong>${escHtml(email)}</strong>. Vui lòng kiểm tra hộp thư đến hoặc mục Spam/Quảng cáo.</span>
               </div>
-              <div class="mt-2 p-2.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/80 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+              ${aiRegistration ? '' : `<div class="mt-2 p-2.5 rounded-lg bg-white/80 dark:bg-slate-900/80 border border-emerald-200/80 dark:border-emerald-800/80 text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
                 <i class="fa-solid fa-clock text-emerald-600 flex-shrink-0"></i>
                 <span>Chuyên viên tư vấn Khoa CNTT - ĐH Lạc Hồng sẽ gọi điện xác nhận ưu đãi và gửi lịch học qua Zalo trong <strong>15 phút</strong>.</span>
-              </div>
+              </div>`}
             </div>
           </div>
         `;
@@ -1187,8 +1211,7 @@
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = originalBtnHtml;
-          submitBtn.classList.add('bg-accent-500', 'hover:bg-accent-600', 'animate-pulse-subtle');
-          submitBtn.classList.remove('bg-emerald-600');
+          submitBtn.className = originalBtnClasses;
         }
       }, 6000);
     }

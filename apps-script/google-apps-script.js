@@ -131,13 +131,18 @@ function doPost(e) {
     }
 
     var timestamp = data.time || Utilities.formatDate(new Date(), "GMT+7", "dd/MM/yyyy HH:mm:ss");
-    var regCode = "LHU-" + Math.floor(100000 + Math.random() * 900000);
+    var receivedRegCode = String(data.reg_code || "").trim();
+    var regCode = /^DK\d{6}-[A-F0-9]{6}$/.test(receivedRegCode)
+      ? receivedRegCode
+      : "LHU-" + Math.floor(100000 + Math.random() * 900000);
     var name = data.name || data.fullname || "Học viên";
     var rawPhone = (data.phone || "").toString().replace(/['"]/g, '');
     var phone = "'" + rawPhone;
     var email = (data.email || "").toString().trim();
     var course = data.course || data.course_select || "Khóa học ngắn hạn thực chiến";
-    var price = data.price || "1.990.000 VNĐ";
+    var courseCode = String(data.course_code || "").trim();
+    if (/^LHU-AI-\d{4}$/.test(courseCode)) course = courseCode + " · " + course;
+    var price = String(data.price == null ? "" : data.price).trim() || "Liên hệ tư vấn";
     var learning_mode = data.learning_mode || data.mode || "Online Tương Tác Qua Zoom";
     var status = "Mới đăng ký";
     var note = data.note || "Chờ liên hệ xác nhận trong 15p";
@@ -244,7 +249,7 @@ function sendConfirmationEmail(data) {
  * =========================================================================
  */
 function buildEmailTemplate(data) {
-  var regCode = data.regCode || "LHU-" + Math.floor(100000 + Math.random() * 900000);
+  var regCode = escapeHtml(data.regCode || "LHU-" + Math.floor(100000 + Math.random() * 900000));
   var name = escapeHtml(data.name || "Học viên");
   var phone = escapeHtml(data.phone || "---");
   var email = escapeHtml(data.email || "---");
@@ -255,8 +260,9 @@ function buildEmailTemplate(data) {
     .replace(/\s+/g, ' ')
     .trim();
   var course = escapeHtml(rawCourse);
+  var isAiCourse = /^LHU-AI-\d{4}\b/.test(rawCourse);
 
-  var price = escapeHtml(data.price || "1.990.000 VNĐ");
+  var price = escapeHtml(data.price || "Liên hệ tư vấn");
   var learning_mode = escapeHtml(data.learning_mode || "Online Tương Tác Qua Zoom");
   var time = escapeHtml(data.time || "");
 
@@ -324,7 +330,7 @@ function buildEmailTemplate(data) {
                 Xác Nhận Đăng Ký Thành Công!
               </h1>
               <p style="margin: 0; font-size: 13.5px; color: #475569; line-height: 1.5; max-width: 460px; margin: 0 auto;">
-                Cảm ơn bạn đã lựa chọn nâng cấp kỹ năng cùng <strong style="color: #013d88;">Khoa CNTT - ĐH Lạc Hồng</strong>. Thông tin giữ chỗ ưu đãi của bạn đã được ghi nhận vào hệ thống.
+                Cảm ơn bạn đã đăng ký học cùng <strong style="color: #013d88;">Khoa CNTT - ĐH Lạc Hồng</strong>. ${isAiCourse ? "Khoa đã nhận được thông tin đăng ký của bạn." : "Thông tin giữ chỗ ưu đãi của bạn đã được ghi nhận vào hệ thống."}
               </p>
             </td>
           </tr>
@@ -379,7 +385,7 @@ function buildEmailTemplate(data) {
                 </tr>
                 <tr>
                   <td style="padding: 11px 16px; font-size: 13px; color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0;">
-                    Học phí ưu đãi:
+                    ${isAiCourse ? "Học phí:" : "Học phí ưu đãi:"}
                   </td>
                   <td style="padding: 11px 16px; font-size: 14.5px; color: #dc2626; font-weight: 900; border-bottom: 1px solid #e2e8f0;">
                     ${price}
@@ -399,7 +405,7 @@ function buildEmailTemplate(data) {
                   </td>
                   <td style="padding: 11px 16px; font-size: 12px;">
                     <span style="display: inline-block; background-color: #dcfce7; color: #15803d; font-weight: 800; padding: 4px 10px; border-radius: 6px; border: 1px solid #bbf7d0;">
-                      ĐÃ GIỮ CHỖ THÀNH CÔNG
+                      ${isAiCourse ? "ĐÃ NHẬN ĐĂNG KÝ" : "ĐÃ GIỮ CHỖ THÀNH CÔNG"}
                     </span>
                   </td>
                 </tr>
@@ -408,16 +414,16 @@ function buildEmailTemplate(data) {
               <!-- NEXT STEPS -->
               <div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 18px; margin-bottom: 20px;">
                 <div style="font-size: 12.5px; font-weight: 800; color: #166534; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px;">
-                  <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background-color: #16a34a; margin-right: 6px; vertical-align: 1px;"></span> 3 BƯỚC TIẾP THEO:
+                  <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background-color: #16a34a; margin-right: 6px; vertical-align: 1px;"></span> ${isAiCourse ? "BƯỚC TIẾP THEO" : "3 BƯỚC TIẾP THEO:"}
                 </div>
                 <div style="font-size: 12.5px; color: #1e293b; line-height: 1.6;">
-                  <strong>1. Tư vấn viên liên hệ trong 15 phút:</strong> Chuyên viên của Khoa CNTT - LHU sẽ gọi điện hoặc kết bạn Zalo để xác nhận lớp học và gửi lịch khai giảng.<br>
+                  ${isAiCourse ? "Khoa CNTT sẽ liên hệ để xác nhận lớp, lịch khai giảng và phòng máy." : `<strong>1. Tư vấn viên liên hệ trong 15 phút:</strong> Chuyên viên của Khoa CNTT - LHU sẽ gọi điện hoặc kết bạn Zalo để xác nhận lớp học và gửi lịch khai giảng.<br>
                   <strong>2. Nhận tài liệu & phòng học:</strong> Bạn sẽ được cấp quyền truy cập tài liệu mẫu chuẩn ASU và link Zoom hoặc sơ đồ phòng Lab.<br>
-                  <strong>3. Thực hành & Cấp chứng nhận:</strong> Tham gia 2 buổi (8 tiết) thực chiến cùng Giảng viên LHU & trợ lý AI Copilot.
+                  <strong>3. Thực hành & Cấp chứng nhận:</strong> Tham gia 2 buổi (8 tiết) thực chiến cùng Giảng viên LHU & trợ lý AI Copilot.`}
                 </div>
               </div>
 
-              <!-- COMMITMENT NOTE -->
+              ${isAiCourse ? '<p style="margin: 0 0 12px; font-size: 13px;">Tư vấn khóa học: <a href="tel:02513952251">0251.395.2251</a></p>' : `<!-- COMMITMENT NOTE -->
               <div style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 16px; font-size: 12px; color: #92400e; line-height: 1.5; margin-bottom: 20px;">
                 <strong>[CAM KẾT VÀNG]:</strong> Hoàn tiền 100% học phí nếu bạn không hài lòng về nội dung sau buổi học đầu tiên. Đội ngũ trợ giảng hỗ trợ kỹ thuật và kèm cặp 1-1 trọn đời.
               </div>
@@ -431,7 +437,7 @@ function buildEmailTemplate(data) {
                     </a>
                   </td>
                 </tr>
-              </table>
+              </table>`}
 
             </td>
           </tr>
